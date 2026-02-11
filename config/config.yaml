@@ -1,0 +1,10 @@
+gateway:
+  port: 8080
+
+services:
+  - name: service1
+    path: /api/service1/
+    url: http://localhost:3001
+  - name: service2
+    path: /api/service2/
+    url: http://localhost:3002
