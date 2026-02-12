@@ -1,6 +1,6 @@
 # API Gateway
 
-A simple reverse proxy API gateway for routing requests to multiple Go services from a single endpoint.
+A simple reverse proxy API gateway for routing requests to multiple backend services from a single endpoint.
 
 ## Features
 
@@ -9,6 +9,7 @@ A simple reverse proxy API gateway for routing requests to multiple Go services 
 - Request logging
 - Health check endpoint
 - Dynamic service configuration via YAML
+- Language-agnostic: works with any HTTP backend service (Go, Node.js, Python, Ruby, Java, .NET, etc.)
 
 ## Architecture
 
@@ -87,16 +88,18 @@ To add a new service, simply add it to `config/config.yaml`:
 
 ```yaml
 services:
-  - name: service1
-    path: /api/service1/
+  - name: go-service
+    path: /api/go-service/
     url: http://localhost:3001
-  - name: service2
-    path: /api/service2/
+  - name: nodejs-service
+    path: /api/nodejs/
     url: http://localhost:3002
-  - name: service3        # New service
-    path: /api/service3/   # Route path
-    url: http://localhost:3003  # Backend URL
+  - name: python-service
+    path: /api/python/
+    url: http://localhost:3003
 ```
+
+The gateway is **language-agnostic** - it forwards HTTP requests to any backend service regardless of the language or framework used. Add services written in Go, Node.js, Python, Ruby, Java, .NET, or any other technology that exposes an HTTP endpoint.
 
 No code changes required. Air will automatically reload the gateway with the new configuration.
 
